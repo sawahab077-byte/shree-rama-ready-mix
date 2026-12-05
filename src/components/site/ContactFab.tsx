@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Phone, X } from "lucide-react";
-import { contact, telHref, waHref } from "@/lib/site";
+import { Mail, Phone, X } from "lucide-react";
+import { contact, telHref, waHref, mailHref } from "@/lib/site";
 import { WhatsAppMark } from "./WhatsAppMark";
 
 type Panel = "wa" | "call" | null;
@@ -29,6 +29,7 @@ export function ContactFab() {
           </ul>
         </div>
       )}
+      <a href={mailHref} onClick={() => setOpen(null)} aria-label={`Email us at ${contact.email}`} title={`Email ${contact.email}`} className="fab fab-mail"><Mail className="size-6 shrink-0" strokeWidth={2.25} /></a>
       <button type="button" onClick={() => toggle("call")} aria-expanded={open === "call"} aria-label="Call us" title="Call now" className="fab fab-call"><Phone className="size-6 shrink-0" strokeWidth={2.25} /></button>
       <button type="button" onClick={() => toggle("wa")} aria-expanded={open === "wa"} aria-label="WhatsApp us" title="WhatsApp us" className="fab fab-whatsapp"><WhatsAppMark className="size-6 shrink-0" /></button>
     </div>
