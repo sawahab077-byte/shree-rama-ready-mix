@@ -60,18 +60,18 @@ export function ContactFab() {
           </ul>
         </div>
       )}
+      <button type="button" onClick={() => toggle("call")} aria-expanded={open === "call"} aria-label="Call us" title="Call now" className="fab fab-call">
+        <Phone className="size-6 shrink-0" strokeWidth={2.25} />
+      </button>
       <a
         href={mailHrefFilled}
         onClick={() => setOpen(null)}
         aria-label="Email us"
         title={mailSubject}
-        className="fab-mail"
+        className="fab fab-mail"
       >
-        <MailMark className="size-11 shrink-0" />
+        <MailMark className="size-7 shrink-0" />
       </a>
-      <button type="button" onClick={() => toggle("call")} aria-expanded={open === "call"} aria-label="Call us" title="Call now" className="fab fab-call">
-        <Phone className="size-6 shrink-0" strokeWidth={2.25} />
-      </button>
       <button
         type="button"
         onClick={() => toggle("wa")}
