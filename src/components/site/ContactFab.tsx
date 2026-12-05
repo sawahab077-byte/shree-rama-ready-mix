@@ -33,7 +33,7 @@ export function ContactFab() {
     <div ref={root} className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-4 sm:bottom-6 sm:right-6">
       {open && (
         <div role="dialog" aria-label={open === "wa" ? "Choose a WhatsApp number" : "Choose a number to call"} className="fab-panel">
-          <div className="fab-row mb-2 flex items-center justify-between gap-6">
+          <div className="mb-2 flex items-center justify-between gap-6">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               {open === "wa" ? "WhatsApp us" : "Call us"}
             </p>
@@ -42,8 +42,8 @@ export function ContactFab() {
             </button>
           </div>
           <ul className="grid gap-1">
-            {contact.phones.map((p, i) => (
-              <li key={p} className="fab-row" style={{ animationDelay: `${60 + i * 60}ms` }}>
+            {contact.phones.map((p) => (
+              <li key={p}>
                 <a
                   href={open === "wa" ? waHref(undefined, p) : telHref(p)}
                   {...(open === "wa" ? { target: "_blank", rel: "noopener noreferrer" } : {})}
