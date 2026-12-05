@@ -6,4 +6,4 @@
 - [x] Add a correctly sized business-card share image for the contact page.
 - [x] Add SEO identity tests, run them and verify the rendered metadata.
 
-- [x] Mail card opens with a full enquiry template (grade, quantity, date, site, pump, floors, payment, phone) — in progress
+- [x] Mail button opens the mail app straight away with the enquiry template (grade, quantity, date, site, pump, floors, payment, phone); address not shown on the page
