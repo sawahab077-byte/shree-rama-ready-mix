@@ -65,9 +65,9 @@ export function ContactFab() {
         onClick={() => setOpen(null)}
         aria-label="Email us"
         title={mailSubject}
-        className="fab fab-mail"
+        className="fab-mail"
       >
-        <MailMark className="size-6 shrink-0" />
+        <MailMark className="size-11 shrink-0" />
       </a>
       <button type="button" onClick={() => toggle("call")} aria-expanded={open === "call"} aria-label="Call us" title="Call now" className="fab fab-call">
         <Phone className="size-6 shrink-0" strokeWidth={2.25} />
