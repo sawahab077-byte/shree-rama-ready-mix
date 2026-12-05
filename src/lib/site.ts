@@ -17,6 +17,29 @@ export const contact = {
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
 export const mailHref = `mailto:${contact.email}`;
 
+// Pre-filled enquiry so a visitor's mail app opens with the subject and a short note already typed in.
+export const mailSubject = "Enquiry - Shree Rama Ready Mix Concrete";
+export const mailBody = [
+  "Hello Shree Rama Ready Mix Concrete,",
+  "",
+  "I would like a quote for ready mix concrete. My details:",
+  "",
+  "1. Name / Company: ",
+  "2. Site location (area, city): ",
+  "3. Grade needed (M10, M15, M20, M25, M30, M35, M40 or customised): ",
+  "4. Quantity in cubic metres (cum): ",
+  "5. Pouring date and time: ",
+  "6. Concrete pump needed? (Yes / No): ",
+  "7. How many floors / how far from the road the truck can reach: ",
+  "8. Payment terms (advance / credit): ",
+  "9. My phone number: ",
+  "",
+  "Please send the rate, mix design and dispatch details for the above.",
+  "",
+  "Thank you,",
+].join("\n");
+export const mailHrefFilled = `mailto:${contact.email}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
 // WhatsApp enquiry channel: both published numbers take WhatsApp; the first is the default for single buttons.
 export const whatsappPhones = contact.phones;
 export const whatsappPhone = contact.phones[0] ?? "";
