@@ -1,0 +1,3 @@
+- Every route sets staticData.sitemap (src/lib/sitemap.ts) so /sitemap.xml lists it on siteUrl.
+- Each home hero photo (WebP) sits in a <picture> with a blank source for the other screen size and a media preload, so a device downloads only the photo it shows.
+- Each route passes its content lists and photos to pageHead (details, photos) so search engines read the same data the page shows — add new page content there too, never as separate hidden text.

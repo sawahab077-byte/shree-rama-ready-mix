@@ -12,6 +12,12 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "../components/site/Header";
+import { Footer } from "../components/site/Footer";
+import { ContactFab } from "../components/site/ContactFab";
+import { businessJsonLd, siteName } from "../lib/site";
+import heroPhone from "../assets/mixer_truck_silos.webp";
+import heroWide from "../assets/mixer_truck_silos_wide.webp";
 
 function NotFoundComponent() {
   return (
@@ -74,29 +80,32 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Page-specific search metadata belongs to each content route.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "author", content: siteName },
+      { name: "application-name", content: siteName },
+      { name: "apple-mobile-web-app-title", content: siteName },
+      { property: "og:site_name", content: siteName },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" },
     ],
+    // Company identity is available to crawlers on every page, not only on Home.
+    scripts: businessJsonLd.map((item) => ({ type: "application/ld+json", children: JSON.stringify(item) })),
   }),
   shellComponent: RootShell,
   component: RootComponent,
@@ -119,12 +128,22 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RootComponent() {
+  // Fetch the home photo in the background on every page, so it is already there when the visitor opens Home.
+  useEffect(() => {
+    const img = new Image();
+    img.src = window.matchMedia("(min-width: 1024px)").matches ? heroWide : heroPhone;
+  }, []);
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Header />
+      <main>
+        <Outlet />
+      </main>
+      <Footer />
+      <ContactFab />
     </QueryClientProvider>
   );
 }

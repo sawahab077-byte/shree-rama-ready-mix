@@ -1,0 +1,8 @@
+[
+ {"capability":"code (6 pages, layout, styles, tests, config)","source":"github: syedabdulwahab9/shreeramareadymixconcrete (public clone)","outcome":"migrate: copied byte for byte","status":"verified","next_action":"none"},
+ {"capability":"images and logos (src/assets, public)","source":"repo files","outcome":"migrate: copied byte for byte","status":"verified","next_action":"none"},
+ {"capability":"schema, records, auth, authorization, uploaded files","source":"none detected","outcome":"absent","status":"verified","next_action":"none"},
+ {"capability":"external providers, webhooks, schedules, secrets","source":"none detected (font links, map link, phone/mail/WhatsApp links only)","outcome":"preserve","status":"verified","next_action":"none"},
+ {"capability":"public endpoints (sitemap.xml)","source":"src/routes/sitemap[.]xml.ts","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"cutover","source":"-","outcome":"user publishes when ready","status":"pending","next_action":"publish"}
+]
