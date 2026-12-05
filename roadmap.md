@@ -9,3 +9,4 @@
 - [x] Mail button opens the mail app straight away with the enquiry template (grade, quantity, date, site, pump, floors, payment, phone); address not shown on the page
 - [x] Call and WhatsApp cards open with one clean fade and lift, no staggered animation
 - [x] Mail button shows the full Gmail circle logo (Google colours on white), same size as the other buttons, between call and WhatsApp
+- [x] Gmail M drawn larger inside the mail button (button size unchanged, same as WhatsApp)

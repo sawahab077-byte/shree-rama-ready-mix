@@ -70,7 +70,7 @@ export function ContactFab() {
         title={mailSubject}
         className="fab fab-mail"
       >
-        <MailMark className="size-7 shrink-0" />
+        <MailMark className="size-7.5 shrink-0" />
       </a>
       <button
         type="button"
